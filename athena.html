@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Athena — Enterprise Knowledge-to-Execution Platform</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --navy: #0B1628;
+            --navy2: #122040;
+            --navy3: #1a2f55;
+            --teal: #00C9A7;
+            --teal2: #028090;
+            --gold: #F5A623;
+            --orange: #FF8C42;
+            --red: #FF5252;
+            --violet: #A78BFA;
+            --sky: #4ABDE1;
+            --white: #FFFFFF;
+            --light: #D0E8F2;
+            --gray: #8BAAC0;
+            --grayBg: #f0f5fa;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 3rem;
+            background: rgba(11, 22, 40, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 201, 167, 0.15);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--teal);
+            letter-spacing: 0.04em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--light);
+            text-decoration: none;
+            letter-spacing: 0.06em;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        /* ─── HERO ─── */
+        #hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hbc1 {
+            width: 700px;
+            height: 700px;
+            top: -180px;
+            right: -180px;
+            background: radial-gradient(circle, rgba(2, 128, 144, 0.25) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hbc2 {
+            width: 400px;
+            height: 400px;
+            bottom: 50px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(0, 201, 167, 0.10) 0%, transparent 70%);
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.06);
+                opacity: 0.7;
+            }
+        }
+
+        .hero-left {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            color: var(--teal);
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 2.5rem;
+            height: 2px;
+            background: var(--teal);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5.5vw, 5rem);
+            line-height: 1.05;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 span {
+            color: var(--teal);
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--light);
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            background: var(--teal);
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            text-decoration: none;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 201, 167, 0.35);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            background: transparent;
+            color: var(--teal);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1.5px solid var(--teal);
+            border-radius: 0;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 201, 167, 0.08);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 201, 167, 0.2);
+        }
+
+        .stat-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--teal);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 0.2rem;
+        }
+
+        /* ─── VIDEO SECTION ─── */
+        .hero-right {
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-wrapper {
+            position: relative;
+            background: var(--navy2);
+            border: 1px solid rgba(0, 201, 167, 0.25);
+            overflow: hidden;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-wrapper::before {
+            content: 'LIVE DEMO';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: var(--teal);
+            background: rgba(0, 201, 167, 0.12);
+            padding: 0.2rem 0.6rem;
+            z-index: 10;
+            border: 1px solid rgba(0, 201, 167, 0.3);
+        }
+
+        .video-wrapper iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16/9;
+            border: none;
+        }
+
+        /* Fallback animated demo if no video URL */
+        .demo-fallback {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--navy2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .demo-terminal {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--teal);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1.5rem;
+            width: 90%;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 201, 167, 0.2);
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+
+        .demo-terminal .line {
+            opacity: 0;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        .demo-terminal .line:nth-child(1) {
+            animation-delay: 0.2s;
+            color: var(--gray);
+        }
+
+        .demo-terminal .line:nth-child(2) {
+            animation-delay: 0.8s;
+            color: var(--teal);
+        }
+
+        .demo-terminal .line:nth-child(3) {
+            animation-delay: 1.4s;
+            color: var(--gold);
+        }
+
+        .demo-terminal .line:nth-child(4) {
+            animation-delay: 2.0s;
+            color: var(--light);
+        }
+
+        .demo-terminal .line:nth-child(5) {
+            animation-delay: 2.6s;
+            color: var(--light);
+        }
+
+        .demo-terminal .line:nth-child(6) {
+            animation-delay: 3.2s;
+            color: var(--red);
+        }
+
+        .demo-terminal .line:nth-child(7) {
+            animation-delay: 3.8s;
+            color: var(--teal);
+        }
+
+        .demo-terminal .line:nth-child(8) {
+            animation-delay: 4.4s;
+            color: var(--teal);
+        }
+
+        .demo-terminal .line:nth-child(9) {
+            animation-delay: 5.0s;
+            color: '#4ade80';
+        }
+
+        .demo-terminal .line:nth-child(10) {
+            animation-delay: 5.6s;
+            color: var(--gold);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 22, 40, 0.6);
+            z-index: 3;
+            transition: opacity 0.3s;
+        }
+
+        .play-btn {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--teal);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--navy);
+            box-shadow: 0 0 40px rgba(0, 201, 167, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 60px rgba(0, 201, 167, 0.6);
+        }
+
+        .play-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ─── SECTION BASE ─── */
+        section {
+            padding: 6rem 3rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--teal);
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 1.5rem;
+            height: 2px;
+            background: var(--teal);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-intro {
+            font-size: 1rem;
+            color: var(--light);
+            max-width: 620px;
+            line-height: 1.7;
+            margin-bottom: 3.5rem;
+        }
+
+        /* ─── PROBLEM ─── */
+        #problem {
+            background: var(--navy2);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--navy);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2rem;
+        }
+
+        .panel-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .trapped-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.9rem;
+            color: var(--light);
+        }
+
+        .trapped-icon {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            background: var(--teal2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .pain-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.9rem;
+            color: var(--red);
+        }
+
+        .pain-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--red);
+            flex-shrink: 0;
+        }
+
+        .gap-badge {
+            align-self: center;
+            background: var(--teal);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            padding: 0.6rem 1rem;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        /* ─── INSIGHT ─── */
+        #insight {
+            background: var(--navy);
+        }
+
+        .insight-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .insight-card {
+            background: var(--navy2);
+            border-top: 3px solid var(--c, var(--teal));
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-card::after {
+            content: '▼';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--c, var(--teal));
+            opacity: 0.4;
+        }
+
+        .insight-from {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--c, var(--teal));
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-arrow {
+            font-size: 1.4rem;
+            color: var(--c);
+            margin: 0.5rem 0;
+        }
+
+        .insight-to {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--white);
+            background: var(--c, var(--teal));
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            color: var(--navy);
+        }
+
+        .insight-bottom {
+            background: rgba(0, 201, 167, 0.08);
+            border: 1px solid rgba(0, 201, 167, 0.2);
+            padding: 1.5rem 2rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--teal);
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        /* ─── AGENT HIERARCHY ─── */
+        #agents {
+            background: var(--navy2);
+        }
+
+        .hierarchy {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .master-node {
+            background: var(--teal);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 1rem 3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: 0.04em;
+            box-shadow: 0 8px 32px rgba(0, 201, 167, 0.3);
+        }
+
+        .hierarchy-connector {
+            width: 2px;
+            height: 2rem;
+            background: var(--gray);
+            position: relative;
+        }
+
+        .h-line {
+            width: 80%;
+            height: 2px;
+            background: var(--gray);
+        }
+
+        .supervisors {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .sup-node {
+            border: 1.5px solid var(--gold);
+            background: var(--navy);
+            padding: 1rem 1.2rem;
+            text-align: center;
+        }
+
+        .sup-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gold);
+        }
+
+        .workers {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .worker-node {
+            border: 1px solid var(--teal2);
+            background: var(--navy);
+            padding: 0.6rem 0.3rem;
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--light);
+            line-height: 1.4;
+        }
+
+        .approval-gate {
+            width: 100%;
+            background: var(--navy);
+            border: 1.5px solid var(--teal);
+            padding: 1.2rem 2rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--teal);
+            font-size: 0.95rem;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        /* ─── DEMO STEPS ─── */
+        #demo {
+            background: var(--navy);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .ticket-card {
+            background: var(--navy2);
+            border: 1px solid rgba(0, 201, 167, 0.3);
+            padding: 1.5rem;
+            position: sticky;
+            top: 7rem;
+        }
+
+        .ticket-title {
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            color: var(--teal);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .ticket-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.85rem;
+        }
+
+        .ticket-key {
+            color: var(--gray);
+        }
+
+        .ticket-val {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        .ticket-val.bad {
+            color: var(--gold);
+        }
+
+        .mttr-box {
+            margin-top: 1.5rem;
+            background: var(--navy);
+            border: 1px solid rgba(245, 166, 35, 0.3);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .mttr-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .mttr-row {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .mttr-human {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--red);
+        }
+
+        .mttr-ai {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--teal);
+        }
+
+        .mttr-sub {
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 2.5rem 1fr;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: var(--navy2);
+            border-left: 3px solid var(--teal);
+            transition: border-color 0.2s, background 0.2s;
+            cursor: default;
+        }
+
+        .step:hover {
+            background: rgba(0, 201, 167, 0.05);
+            border-color: var(--gold);
+        }
+
+        .step-num {
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            background: var(--teal);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--white);
+            margin-bottom: 0.2rem;
+        }
+
+        .step-agent {
+            font-size: 0.75rem;
+            color: var(--gold);
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        .step-desc {
+            font-size: 0.87rem;
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        .step-code {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--teal);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.4rem 0.7rem;
+            margin-top: 0.5rem;
+            border-left: 2px solid var(--teal2);
+        }
+
+        /* ─── PHASES ─── */
+        #phases {
+            background: var(--grayBg);
+            color: var(--navy);
+        }
+
+        #phases h2,
+        #phases .section-label {
+            color: var(--navy);
+        }
+
+        #phases .section-label::before {
+            background: var(--tealDark);
+        }
+
+        #phases .section-label {
+            color: var(--teal2);
+        }
+
+        .phases-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .phase-card {
+            border-top: 4px solid var(--c, var(--teal));
+            background: white;
+            padding: 2rem 1.5rem;
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .phase-n {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--c, var(--teal));
+            opacity: 0.15;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+        }
+
+        .phase-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--navy);
+            margin-bottom: 0.3rem;
+        }
+
+        .phase-scope {
+            font-size: 0.78rem;
+            color: var(--c);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .phase-item {
+            font-size: 0.88rem;
+            color: #444;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        /* ─── VALUE ─── */
+        #value {
+            background: var(--navy);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: var(--navy2);
+            border-top: 2px solid var(--c, var(--teal));
+            padding: 1.8rem;
+        }
+
+        .value-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .value-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--c, var(--teal));
+            margin-bottom: 0.8rem;
+        }
+
+        .value-item {
+            font-size: 0.88rem;
+            color: var(--light);
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .value-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--c, var(--teal));
+            flex-shrink: 0;
+        }
+
+        /* ─── CLOSING CTA ─── */
+        #cta {
+            background: var(--navy2);
+            text-align: center;
+            padding: 7rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 201, 167, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #cta h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        #cta p {
+            color: var(--light);
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .asks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 680px;
+            margin: 0 auto 3rem;
+            text-align: left;
+        }
+
+        .ask-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            background: rgba(0, 201, 167, 0.06);
+            border: 1px solid rgba(0, 201, 167, 0.15);
+            padding: 1rem;
+            font-size: 0.88rem;
+            color: var(--light);
+        }
+
+        .ask-icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            color: var(--teal);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            margin-top: 1.5rem;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--navy);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            #hero {
+                grid-template-columns: 1fr;
+                padding-top: 7rem;
+            }
+
+            .hero-right {
+                margin-top: 2rem;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gap-badge {
+                writing-mode: horizontal-tb;
+            }
+
+            .insight-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .supervisors {
+                grid-template-columns: 1fr;
+            }
+
+            .workers {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ticket-card {
+                position: static;
+            }
+
+            .phases-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .asks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            #hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .phases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workers {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">Project Athena</div>
+        <div class="nav-links">
+            <a href="#problem">Problem</a>
+            <a href="#agents">Architecture</a>
+            <a href="#demo">Live Demo</a>
+            <a href="#phases">Phases</a>
+            <a href="#value">Value</a>
+            <a href="#cta">Pilot</a>
+        </div>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section id="hero">
+        <div class="hero-bg-circle hbc1"></div>
+        <div class="hero-bg-circle hbc2"></div>
+
+        <div class="hero-left">
+            <div class="hero-eyebrow">Enterprise AI Platform</div>
+            <h1>Project<br><span>Athena</span></h1>
+            <p class="hero-tagline">
+                An AI-native engineering organization where enterprise knowledge — documents, KT sessions, recordings,
+                and tickets — transforms into intelligent agents that understand, reason, and autonomously execute
+                engineering work.
+            </p>
+            <div class="hero-cta">
+                <a href="#demo" class="btn-primary">▶ Watch Demo</a>
+                <a href="#cta" class="btn-secondary">Request Pilot →</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-val">45→3</div>
+                    <div class="stat-label">Minutes MTTR</div>
+                </div>
+                <div>
+                    <div class="stat-val">9</div>
+                    <div class="stat-label">Specialist Agents</div>
+                </div>
+                <div>
+                    <div class="stat-val">60</div>
+                    <div class="stat-label">Day Pilot</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="video-wrapper">
+                <!--
+        EMBED A REAL VIDEO:
+        Replace the demo-fallback div below with:
+        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=0&rel=0"
+                allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+
+        Or for Vimeo:
+        <iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID"
+                allowfullscreen allow="autoplay; fullscreen; picture-in-picture">
+        </iframe>
+      -->
+                <div class="demo-fallback" id="demoBox">
+                    <div class="play-overlay" id="playOverlay">
+                        <button class="play-btn" onclick="startDemo()" aria-label="Play demo">▶</button>
+                    </div>
+                    <div class="demo-terminal">
+                        <div class="line">$ [ServiceNow] New Incident: INC0047821 — ImagePullBackOff — Pre-Prod</div>
+                        <div class="line">▸ [Intake Agent] Parsing ticket... service=Customer-Onboarding, env=pre-prod
+                        </div>
+                        <div class="line">▸ [Knowledge Agent] Found 3 similar incidents. Top cause: bad image tag (45%)
+                        </div>
+                        <div class="line">▸ [Investigation Agent] kubectl describe pod → manifest unknown</div>
+                        <div class="line">▸ [Investigation Agent] Jenkins pipeline: expected v2.4.1, registry has v2.4.0
+                        </div>
+                        <div class="line">▸ [Risk Agent] Root cause: tag mismatch. Confidence: 96%. Risk: LOW ✓</div>
+                        <div class="line">▸ [Compliance Agent] Policy check: low-risk deploy correction → APPROVED</div>
+                        <div class="line">▸ [Master Supervisor] Dossier compiled → Sending to engineer for approval...
+                        </div>
+                        <div class="line">▸ [Human Gate] Engineer approved. Executing remediation...</div>
+                        <div class="line">✅ [Execution Agent] Pods healthy. Ticket closed. Memory updated. MTTR: 3 min
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="font-size:0.75rem;color:var(--gray);margin-top:0.8rem;text-align:center;">
+                💡 To embed your own video, replace the terminal demo with a YouTube or Vimeo &lt;iframe&gt; — see code
+                comments.
+            </p>
+        </div>
+    </section>
+
+    <!-- ─── PROBLEM ─── -->
+    <section id="problem">
+        <div class="section-label">The Problem</div>
+        <h2>Knowledge exists — but execution remains manual</h2>
+        <p class="section-intro">Large enterprises generate massive engineering knowledge every day, but most of it is
+            trapped in static systems. The gap between knowledge and execution wastes thousands of engineer-hours
+            annually.</p>
+
+        <div class="problem-grid">
+            <div class="panel">
+                <div class="panel-title">Where Knowledge Is Trapped</div>
+                <div class="trapped-item"><span class="trapped-icon">📄</span>Technical Documents & Runbooks</div>
+                <div class="trapped-item"><span class="trapped-icon">🎥</span>KT Sessions & MS Teams Recordings</div>
+                <div class="trapped-item"><span class="trapped-icon">🏗</span>Architecture & Design Discussions</div>
+                <div class="trapped-item"><span class="trapped-icon">🎫</span>ServiceNow Ticket Histories</div>
+                <div class="trapped-item"><span class="trapped-icon">🔄</span>Sprint Grooming & Incident Retros</div>
+                <div class="trapped-item"><span class="trapped-icon">🖥</span>Screen & Workflow Recordings</div>
+            </div>
+
+            <div class="gap-badge">G A P</div>
+
+            <div class="panel">
+                <div class="panel-title">Current State Pain Points</div>
+                <div class="pain-item"><span class="pain-dot"></span>Manual search & repeated solving</div>
+                <div class="pain-item"><span class="pain-dot"></span>Knowledge silos across teams</div>
+                <div class="pain-item"><span class="pain-dot"></span>High expert dependency</div>
+                <div class="pain-item"><span class="pain-dot"></span>Slow onboarding (weeks → months)</div>
+                <div class="pain-item"><span class="pain-dot"></span>Tribal knowledge walks out the door</div>
+                <div class="pain-item"><span class="pain-dot"></span>Every incident: start from scratch</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── INSIGHT ─── -->
+    <section id="insight">
+        <div class="section-label">The Core Insight</div>
+        <h2>Engineers teach the org every day.<br>But the org never learns.</h2>
+        <p class="section-intro">The innovation: convert human engineering knowledge exhaust into machine-executable
+            intelligence that reasons, acts, and continuously improves.</p>
+
+        <div class="insight-cards">
+            <div class="insight-card" style="--c:var(--teal)">
+                <div class="insight-from">Documentation</div>
+                <div class="insight-arrow">↓</div>
+                <div class="insight-to">Structured Memory</div>
+            </div>
+            <div class="insight-card" style="--c:var(--gold)">
+                <div class="insight-from">KT Recordings</div>
+                <div class="insight-arrow">↓</div>
+                <div class="insight-to">Procedural Workflows</div>
+            </div>
+            <div class="insight-card" style="--c:var(--orange)">
+                <div class="insight-from">Resolved Tickets</div>
+                <div class="insight-arrow">↓</div>
+                <div class="insight-to">Executable Playbooks</div>
+            </div>
+        </div>
+        <div class="insight-bottom">
+            Human engineering knowledge &nbsp;→&nbsp; Agent intelligence &nbsp;→&nbsp; Autonomous execution
+        </div>
+    </section>
+
+    <!-- ─── AGENT HIERARCHY ─── -->
+    <section id="agents">
+        <div class="section-label">Governed Multi-Agent Hierarchy</div>
+        <h2>No single agent acts alone.</h2>
+        <p class="section-intro">Every action is proposed, validated, supervised, audited, and finally approved by a
+            human. Autonomy with governance — designed for enterprise trust.</p>
+
+        <div class="hierarchy">
+            <div class="master-node">⚡ ATHENA MASTER SUPERVISOR</div>
+            <div class="hierarchy-connector"></div>
+            <div class="h-line"></div>
+            <div class="hierarchy-connector"></div>
+            <div class="supervisors">
+                <div class="sup-node">
+                    <div class="sup-label">Incident Resolution<br>Supervisor</div>
+                </div>
+                <div class="sup-node">
+                    <div class="sup-label">Execution<br>Supervisor</div>
+                </div>
+                <div class="sup-node">
+                    <div class="sup-label">Learning<br>Supervisor</div>
+                </div>
+            </div>
+            <div class="workers">
+                <div class="worker-node">Intake<br>Agent</div>
+                <div class="worker-node">Knowledge<br>Agent</div>
+                <div class="worker-node">Investigation<br>Agent</div>
+                <div class="worker-node">Procedure<br>Agent</div>
+                <div class="worker-node">Risk<br>Agent</div>
+                <div class="worker-node">Compliance<br>Agent</div>
+                <div class="worker-node">Execution<br>Agent</div>
+                <div class="worker-node">Validation<br>Agent</div>
+                <div class="worker-node">Docs<br>Agent</div>
+            </div>
+            <div class="approval-gate">
+                👤 HUMAN APPROVAL GATE &nbsp;—&nbsp; Engineer reviews full dossier before any execution
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── LIVE DEMO ─── -->
+    <section id="demo">
+        <div class="section-label">Live Example</div>
+        <h2>ImagePullBackOff → Resolved in 8 Agent Steps</h2>
+        <p class="section-intro">A real ServiceNow incident walks through the full multi-agent resolution pipeline —
+            from ticket intake to validated fix in 3 minutes.</p>
+
+        <div class="steps-grid">
+            <div>
+                <div class="ticket-card">
+                    <div class="ticket-title">ServiceNow Ticket</div>
+                    <div class="ticket-row"><span class="ticket-key">Severity</span><span
+                            class="ticket-val">Medium</span></div>
+                    <div class="ticket-row"><span class="ticket-key">Service</span><span
+                            class="ticket-val">Customer-Onboarding</span></div>
+                    <div class="ticket-row"><span class="ticket-key">Environment</span><span
+                            class="ticket-val">Pre-Prod</span></div>
+                    <div class="ticket-row"><span class="ticket-key">Issue</span><span
+                            class="ticket-val bad">ImagePullBackOff</span></div>
+                    <div class="ticket-row"><span class="ticket-key">Status</span><span
+                            class="ticket-val bad">Open</span></div>
+                    <div class="mttr-box">
+                        <div class="mttr-label">MTTR RESULT</div>
+                        <div class="mttr-row">
+                            <div>
+                                <div class="mttr-human">45m</div>
+                                <div class="mttr-sub">Human</div>
+                            </div>
+                            <div style="color:var(--gray);align-self:center">→</div>
+                            <div>
+                                <div class="mttr-ai">3m</div>
+                                <div class="mttr-sub">Athena</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="steps-list">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div>
+                        <div class="step-title">Intake + Classify</div>
+                        <div class="step-agent">Intake Agent</div>
+                        <div class="step-desc">Parse ticket, extract service, environment, severity. Enrich from CMDB
+                            and deployment metadata.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div>
+                        <div class="step-title">Knowledge Search</div>
+                        <div class="step-agent">Knowledge Agent</div>
+                        <div class="step-desc">Queries internal KT recordings, runbooks, and past incidents. Finds: bad
+                            image tag (45%), registry auth expired (30%).</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div>
+                        <div class="step-title">Procedure Recall</div>
+                        <div class="step-agent">Procedure Agent</div>
+                        <div class="step-desc">Replays KT-learned workflow from screen recordings.</div>
+                        <div class="step-code">kubectl describe pod → check events → verify tag → check registry auth →
+                            redeploy</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div>
+                        <div class="step-title">Tool Execution</div>
+                        <div class="step-agent">Investigation Agent via MCP</div>
+                        <div class="step-desc">Calls Kubernetes connector and Jenkins CI/CD connector.</div>
+                        <div class="step-code">manifest unknown: expected v2.4.1, registry has v2.4.0 → tag mismatch
+                            confirmed</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">5</div>
+                    <div>
+                        <div class="step-title">Root Cause + Risk Score</div>
+                        <div class="step-agent">Risk Agent</div>
+                        <div class="step-desc">Invalid image tag pushed by CI pipeline race condition. Confidence: 96%.
+                            Risk classification: LOW. Fix available.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">6</div>
+                    <div>
+                        <div class="step-title">Compliance Check</div>
+                        <div class="step-agent">Compliance Agent</div>
+                        <div class="step-desc">Verifies policy: low-risk deploy correction in pre-prod environment →
+                            autonomous execution permitted.</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">7</div>
+                    <div>
+                        <div class="step-title">Supervisor Review + Dossier</div>
+                        <div class="step-agent">Master Supervisor → Human Gate</div>
+                        <div class="step-desc">All agents sign off. Full resolution dossier compiled with evidence,
+                            commands, rollback plan. Sent to engineer for approval. <strong
+                                style="color:var(--teal)">Human approves.</strong></div>
+                    </div>
+                </div>
+                <div class="step" style="border-color:var(--teal);background:rgba(0,201,167,0.06)">
+                    <div class="step-num" style="background:var(--gold);color:var(--navy)">8</div>
+                    <div>
+                        <div class="step-title" style="color:var(--teal)">Execute + Validate + Learn</div>
+                        <div class="step-agent">Execution Agent → Validation Agent → Docs Agent</div>
+                        <div class="step-desc">Deploy corrected tag. Validate pods healthy. Health endpoint confirmed.
+                            ServiceNow closed. Memory updated with new pattern.</div>
+                        <div class="step-code">✅ All pods Running · Endpoint 200 OK · Ticket INC0047821 CLOSED · MTTR: 3
+                            min</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PHASES ─── -->
+    <section id="phases">
+        <div class="section-label" style="color:var(--teal2)">Operating Model</div>
+        <h2 style="color:var(--navy)">Phased rollout — non-prod first</h2>
+        <p class="section-intro" style="color:#444">Starting in shadow mode with zero execution risk. Earning trust
+            incrementally before expanding scope.</p>
+
+        <div class="phases-grid">
+            <div class="phase-card" style="--c:var(--teal)">
+                <div class="phase-n">1</div>
+                <div class="phase-title">Shadow Mode</div>
+                <div class="phase-scope">Non-Prod · QA · Dev</div>
+                <div class="phase-item">Observe engineers silently</div>
+                <div class="phase-item">Learn patterns from actions</div>
+                <div class="phase-item">Build procedural memory</div>
+                <div class="phase-item">Zero execution</div>
+            </div>
+            <div class="phase-card" style="--c:var(--gold)">
+                <div class="phase-n">2</div>
+                <div class="phase-title">Recommend</div>
+                <div class="phase-scope">Non-Prod · Pre-Prod</div>
+                <div class="phase-item">Agent recommends action</div>
+                <div class="phase-item">Engineer approves each step</div>
+                <div class="phase-item">Builds confidence baseline</div>
+                <div class="phase-item">Audit trail created</div>
+            </div>
+            <div class="phase-card" style="--c:var(--orange)">
+                <div class="phase-n">3</div>
+                <div class="phase-title">Supervised Execute</div>
+                <div class="phase-scope">Pre-Prod · UAT · QA</div>
+                <div class="phase-item">Low-risk autonomous steps</div>
+                <div class="phase-item">Supervisor agent validates</div>
+                <div class="phase-item">Human approves dossier</div>
+                <div class="phase-item">Confidence ≥ 90%</div>
+            </div>
+            <div class="phase-card" style="--c:var(--gray);border-right:none">
+                <div class="phase-n">4</div>
+                <div class="phase-title">Broad Autonomy</div>
+                <div class="phase-scope">Future · Prod governed</div>
+                <div class="phase-item">Broad execution capability</div>
+                <div class="phase-item">Human supervisory control</div>
+                <div class="phase-item">Full audit + rollback</div>
+                <div class="phase-item" style="color:#999">Prod (future scope)</div>
+            </div>
+        </div>
+        <p style="font-size:0.82rem;color:#666;margin-top:1rem;text-align:center;font-weight:500;">
+            Initial Scope: Non-Prod · QA · UAT · Sandbox · Pre-Prod — NO production execution in Phase 1-2
+        </p>
+    </section>
+
+    <!-- ─── VALUE ─── -->
+    <section id="value">
+        <div class="section-label">Strategic Value</div>
+        <h2>Operational, Engineering, and Knowledge outcomes</h2>
+        <p class="section-intro">Athena delivers measurable improvements across the full engineering lifecycle — from
+            incident resolution to knowledge retention.</p>
+
+        <div class="value-grid">
+            <div class="value-card" style="--c:var(--teal)">
+                <div class="value-icon">⚡</div>
+                <div class="value-title">Engineering Productivity</div>
+                <div class="value-item"><span class="value-dot"></span>Faster ticket resolution</div>
+                <div class="value-item"><span class="value-dot"></span>Autonomous story execution</div>
+                <div class="value-item"><span class="value-dot"></span>PR + test generation</div>
+            </div>
+            <div class="value-card" style="--c:var(--gold)">
+                <div class="value-icon">🛡</div>
+                <div class="value-title">Risk & Resilience</div>
+                <div class="value-item"><span class="value-dot"></span>Policy-compliant execution</div>
+                <div class="value-item"><span class="value-dot"></span>Full audit trail</div>
+                <div class="value-item"><span class="value-dot"></span>Rollback on every action</div>
+            </div>
+            <div class="value-card" style="--c:var(--sky)">
+                <div class="value-icon">🧠</div>
+                <div class="value-title">Knowledge Retention</div>
+                <div class="value-item"><span class="value-dot"></span>Tribal knowledge preserved</div>
+                <div class="value-item"><span class="value-dot"></span>Expert reasoning captured</div>
+                <div class="value-item"><span class="value-dot"></span>Onboarding: weeks → days</div>
+            </div>
+            <div class="value-card" style="--c:var(--violet)">
+                <div class="value-icon">📊</div>
+                <div class="value-title">Operational Efficiency</div>
+                <div class="value-item"><span class="value-dot"></span>MTTR: 45 min → 3 min</div>
+                <div class="value-item"><span class="value-dot"></span>Reduced expert dependency</div>
+                <div class="value-item"><span class="value-dot"></span>Scalable institutional intelligence</div>
+            </div>
+            <div class="value-card" style="--c:var(--orange)">
+                <div class="value-icon">🚀</div>
+                <div class="value-title">Delivery Acceleration</div>
+                <div class="value-item"><span class="value-dot"></span>Jira story → code → PR</div>
+                <div class="value-item"><span class="value-dot"></span>Parallel agent execution</div>
+                <div class="value-item"><span class="value-dot"></span>CI/CD integration native</div>
+            </div>
+            <div class="value-card" style="--c:var(--red)">
+                <div class="value-icon">🔄</div>
+                <div class="value-title">Continuous Learning</div>
+                <div class="value-item"><span class="value-dot"></span>Learns from every resolution</div>
+                <div class="value-item"><span class="value-dot"></span>Improves with usage</div>
+                <div class="value-item"><span class="value-dot"></span>Never forgets a fix</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CTA ─── -->
+    <section id="cta">
+        <div class="section-label" style="justify-content:center">Why Now</div>
+        <h2>The knowledge already exists.<br>We just need to make it executable.</h2>
+        <p>The pilot asks for minimal resources. The return is an organization that learns, remembers, and acts —
+            autonomously and safely.</p>
+
+        <div class="asks-grid">
+            <div class="ask-item"><span class="ask-icon">🚀</span>Pilot: 1 team, 1 non-prod cluster, 60 days</div>
+            <div class="ask-item"><span class="ask-icon">🗄</span>Access to ServiceNow + Confluence + MS Teams
+                recordings</div>
+            <div class="ask-item"><span class="ask-icon">👤</span>Engineering sponsor + 1 SME for knowledge validation
+            </div>
+            <div class="ask-item"><span class="ask-icon">🔒</span>InfoSec review for MCP tool access scope</div>
+        </div>
+
+        <a href="mailto:?" class="btn-primary" style="display:inline-flex;margin:0 auto;">Request Pilot Meeting →</a>
+        <div class="tagline" style="margin-top:2rem">
+            Enterprise knowledge → Autonomous execution → Governed by humans.
+        </div>
+    </section>
+
+    <footer>
+        <div>Project Athena — Confidential</div>
+        <div>Scope: Non-Prod · QA · Pre-Prod &nbsp;·&nbsp; Phase 1-2 only</div>
+    </footer>
+
+    <script>
+        function startDemo() {
+            document.getElementById('playOverlay').classList.add('hidden');
+            // Re-trigger animations by cloning
+            const terminal = document.querySelector('.demo-terminal');
+            const clone = terminal.cloneNode(true);
+            terminal.parentNode.replaceChild(clone, terminal);
+        }
+
+        // Intersection observer for fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.step, .value-card, .phase-card, .insight-card, .ask-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
